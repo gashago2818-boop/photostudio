@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'add' && $product) {
         $cart[$id] = (isset($cart[$id]) ? $cart[$id] : 0) + 1;
         if ($cart[$id] > CART_LIMIT) $cart[$id] = CART_LIMIT;
-        $_SESSION['sports_cart'] = $cart;
+        $_SESSION['cart'] = $cart;
         $_SESSION['flash'] = 'Товар «' . $product['name'] . '» добавлен в корзину.';
         header('Location: shop.php');
         exit;
@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if ($action === 'remove') { unset($cart[$id]); }
     if ($action === 'clear')  { $cart = []; }
-    $_SESSION['sports_cart'] = $cart;
+    $_SESSION['cart'] = $cart;
     header('Location: cart.php');
     exit;
 }
@@ -38,7 +38,7 @@ foreach (cart_items() as $pid => $quantity) {
     $total += $lineTotal;
     $lines[] = ['product' => $product, 'qty' => $quantity, 'sum' => $lineTotal];
 }
-$title = 'Корзина — Спортивный клуб «Темп»';
+$title = 'Корзина — Фотостудия «Кадр»';
 include dirname(__DIR__) . '/includes/header.php';
 ?>
 <section class="wrap block">

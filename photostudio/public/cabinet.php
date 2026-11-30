@@ -9,7 +9,7 @@ $st->execute(array($user['id']));
 $rows = $st->fetchAll();
 $statuses = array('new' => 'Новая', 'confirmed' => 'Подтверждена', 'cancelled' => 'Отменена');
 $notice = flash();
-$title = 'Личный кабинет — Спортивный клуб «Темп»';
+$title = 'Личный кабинет — Фотостудия «Кадр»';
 include dirname(__DIR__) . '/includes/header.php';
 ?>
 <section class="wrap block">
@@ -18,10 +18,10 @@ include dirname(__DIR__) . '/includes/header.php';
   <p><b><?= h($user['name']) ?></b><br><span class="muted"><?= h($user['email']) ?> · <?= h($user['phone']) ?></span></p>
   <h2 class="day">Мои заявки</h2>
   <?php if (!$rows): ?>
-    <p>У вас пока нет заявок. <a href="book.php">Записаться на занятие</a></p>
+    <p>У вас пока нет заявок. <a href="book.php">Записаться на съёмку</a></p>
   <?php else: ?>
     <div class="table-responsive"><table class="table tbl">
-      <thead><tr><th>Дата и время</th><th>Секция</th><th>Цена</th><th>Статус</th></tr></thead>
+      <thead><tr><th>Дата и время</th><th>Услуга</th><th>Цена</th><th>Статус</th></tr></thead>
       <?php foreach ($rows as $r): ?>
         <tr>
           <td><?= h(format_date($r['shoot_date'])) ?>, <?= h(substr($r['shoot_time'], 0, 5)) ?></td>

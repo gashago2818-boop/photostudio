@@ -1,5 +1,5 @@
 <?php
 require dirname(__DIR__).'/includes/init.php';
 $kind = 'news';
-$title = 'Новости клуба «Темп»';
+$title = 'Новости фотостудии «Кадр»';
 include dirname(__DIR__).'/includes/materials.php';

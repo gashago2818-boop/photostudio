@@ -1,11 +1,11 @@
-"""Run against a disposable, freshly seeded club database (see README)."""
+"""Run against a disposable, freshly seeded studio database (see README)."""
 from concurrent.futures import ThreadPoolExecutor
 import os
 import re
 from uuid import uuid4
 import requests
 
-base = os.environ.get('CLUB_URL', 'http://127.0.0.1:8000').rstrip('/') + '/'
+base = os.environ.get('STUDIO_URL', 'http://127.0.0.1:8000').rstrip('/') + '/'
 
 def token(response):
     return re.search(r'name="csrf" value="([^"]+)"', response.text)[1]
@@ -13,7 +13,7 @@ def token(response):
 def visitor():
     client = requests.Session()
     page = client.get(base + 'schedule.php')
-    assert page.ok and 'Расписание занятий' in page.text
+    assert page.ok and 'Расписание съёмок' in page.text
     selected = re.search(r'book.php\?lesson=(\d+)', page.text)[1]
     login = client.get(base + 'book.php?lesson=' + selected)
     assert login.url.endswith('login.php')
@@ -38,7 +38,7 @@ assert client.get(base+'admin.php').status_code == 403
 assert client.post(base+'cart.php',data=dict(action='add',id=1)).status_code == 403
 assert client.post(base+'cart.php',data=dict(action='add',id='1xyz',csrf=csrf)).status_code == 400
 assert client.post(base+'cart.php',data=dict(action='add',id=1,csrf=csrf)).ok
-assert 'Коврик' in client.get(base+'cart.php').text
+assert 'Фоторамка' in client.get(base+'cart.php').text
 assert client.get(base+'logout.php').status_code == 405
 assert client.post(base+'logout.php',data=dict(csrf=csrf)).ok
 assert client.get(base+'cabinet.php').url.endswith('login.php')

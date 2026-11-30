@@ -5,20 +5,20 @@ if (!str_ends_with($path, '/') && basename($path) !== 'index.php') {
     exit('Страница не найдена.');
 }
 require dirname(__DIR__) . '/includes/init.php';
-$title = 'Спортивный клуб «Темп» — спортивные секции в Тюмени';
+$title = 'Фотостудия «Кадр» — студийная съёмка в Тюмени';
 $services = sections();
 $upcoming = array_slice(array_filter(lessons(), fn($lesson) => $lesson['free']), 0, 3);
 include dirname(__DIR__) . '/includes/header.php';
 ?>
 <section class="hero">
   <div class="wrap">
-    <h1>Тренировки в клубе «Темп»</h1>
-    <p>Йога, бадминтон и силовая подготовка в Тюмени. Выберите секцию и время занятия.</p>
+    <h1>Свет, кадр, настроение</h1>
+    <p>Фотостудия с тремя залами и профессиональным светом. Портреты, семейные и предметные съёмки.</p>
     <a class="btn big" href="book.php">Записаться</a>
   </div>
 </section>
 <section class="wrap block">
-  <h2>Секции</h2>
+  <h2>Услуги</h2>
   <div class="grid">
     <?php foreach ($services as $s): ?>
       <article class="card">
@@ -31,9 +31,9 @@ include dirname(__DIR__) . '/includes/header.php';
   </div>
 </section>
 <section class="wrap block">
-  <h2>Ближайшие свободные занятия</h2>
+  <h2>Ближайшие свободные съёмки</h2>
   <ul class="list">
-    <?php if (!$upcoming): ?><li>Свободных занятий пока нет.</li><?php endif; ?>
+    <?php if (!$upcoming): ?><li>Свободных съёмок пока нет.</li><?php endif; ?>
     <?php foreach ($upcoming as $lesson): ?>
       <li><?= h(format_date($lesson['starts_at'])) ?>, <?= h(substr($lesson['starts_at'],11,5)) ?>
         <b><?= h($lesson['name']) ?></b> <?= h($lesson['hall']) ?>

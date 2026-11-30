@@ -6,19 +6,19 @@ db()->prepare('INSERT INTO traffic(day,views,visits) VALUES(?,1,?)
     ->execute([$dayOfVisit,(int)$firstView,(int)$firstView]);
 $_SESSION['visit_day'] = $dayOfVisit;
 $descriptions = [
-    'index.php'=>'Секции клуба «Темп» в Тюмени и ближайшие свободные тренировки.',
-    'services.php'=>'Описание секций, стоимость и продолжительность занятий.',
-    'schedule.php'=>'Расписание тренировок с выбором секции и дня недели.',
-    'register.php'=>'Создайте аккаунт для записи на тренировки.',
-    'login.php'=>'Войдите, чтобы записаться на тренировку и посмотреть свои заявки.',
+    'index.php'=>'Услуги фотостудии «Кадр» в Тюмени и ближайшие свободные съёмки.',
+    'services.php'=>'Описание услуг, стоимость и продолжительность съёмок.',
+    'schedule.php'=>'Расписание съёмок с выбором услуги и дня недели.',
+    'register.php'=>'Создайте аккаунт для записи на съёмки.',
+    'login.php'=>'Войдите, чтобы записаться на съёмку и посмотреть свои заявки.',
     'cabinet.php'=>'Даты, комментарии и статусы ваших заявок.',
-    'book.php'=>'Выберите свободное занятие и оставьте комментарий тренеру.',
-    'about.php'=>'Адрес, телефон и часы работы спортивного клуба.',
-    'news.php'=>'Объявления клуба и новости спортивных секций.',
-    'shop.php'=>'Каталог инвентаря для тренировок с ценами.',
-    'cart.php'=>'Количество и стоимость выбранного спортивного инвентаря.',
+    'book.php'=>'Выберите свободную съёмку и оставьте комментарий фотографу.',
+    'about.php'=>'Адрес, телефон и часы работы фотостудии.',
+    'news.php'=>'Новости и объявления фотостудии.',
+    'shop.php'=>'Каталог фотопродукции с ценами.',
+    'cart.php'=>'Количество и стоимость выбранной фотопродукции.',
     'xml.php'=>'Пример недельного расписания в виде таблицы и списка.',
-    'admin.php'=>'Редактирование материалов и расписания клуба.',
+    'admin.php'=>'Редактирование материалов и расписания студии.',
 ];
 $description = $descriptions[basename($_SERVER['SCRIPT_NAME'])] ?? $title;
 ?>
@@ -27,7 +27,7 @@ $description = $descriptions[basename($_SERVER['SCRIPT_NAME'])] ?? $title;
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= h(isset($title) ? $title : 'Спортивный клуб «Темп»') ?></title>
+<title><?= h(isset($title) ? $title : 'Фотостудия «Кадр»') ?></title>
 <meta name="description" content="<?= h($description ?? $title) ?>">
 <link rel="stylesheet" href="vendor/bootstrap.min.css">
 <link rel="stylesheet" href="css/style.css">
@@ -35,9 +35,9 @@ $description = $descriptions[basename($_SERVER['SCRIPT_NAME'])] ?? $title;
 <body>
 <header class="top">
   <div class="wrap bar">
-    <a class="logo" href="index.php"><span>◐</span> Темп</a>
+    <a class="logo" href="index.php"><span>◐</span> Кадр</a>
     <nav class="nav flex-wrap">
-      <?php foreach (['index.php' => 'Главная', 'about.php' => 'Контакты', 'services.php' => 'Секции', 'schedule.php' => 'Расписание', 'shop.php' => 'Магазин', 'news.php' => 'Новости', 'xml.php' => 'XML'] as $url => $label): ?>
+      <?php foreach (['index.php' => 'Главная', 'about.php' => 'О студии и контакты', 'services.php' => 'Услуги', 'schedule.php' => 'Расписание', 'shop.php' => 'Магазин', 'news.php' => 'Новости', 'xml.php' => 'XML'] as $url => $label): ?>
         <a href="<?= $url ?>" class="<?= $url === basename($_SERVER['SCRIPT_NAME']) ? 'on' : '' ?>"><?= $label ?></a>
       <?php endforeach; ?>
     </nav>

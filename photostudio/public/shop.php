@@ -1,11 +1,11 @@
 <?php
 require dirname(__DIR__) . '/includes/init.php';
-$title = 'Магазин спортинвентаря — Спортивный клуб «Темп»';
+$title = 'Магазин фотопродукции — Фотостудия «Кадр»';
 $notice = flash();
 include dirname(__DIR__) . '/includes/header.php';
 ?>
 <section class="wrap block">
-  <h1>Магазин спортинвентаря</h1>
+  <h1>Магазин фотопродукции</h1>
   <?php if ($notice): ?><div class="note"><?= h($notice) ?> <a href="cart.php">Перейти в корзину</a></div><?php endif; ?>
   <div class="shop">
     <?php foreach ($products as $p): ?>

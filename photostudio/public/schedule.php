@@ -9,12 +9,12 @@ if (isset($_GET['fragment'])) {
     include dirname(__DIR__).'/includes/schedule-table.php';
     exit;
 }
-$title = 'Расписание занятий — клуб «Темп»';
+$title = 'Расписание съёмок — фотостудия «Кадр»';
 include dirname(__DIR__).'/includes/header.php';
 ?>
-<section class="wrap block"><h1>Расписание занятий</h1>
+<section class="wrap block"><h1>Расписание съёмок</h1>
 <form id="filters" action="schedule.php" class="row g-2">
-<label class="col-sm">Секция<select class="form-select" name="section"><option value="">Все секции</option>
+<label class="col-sm">Услуга<select class="form-select" name="section"><option value="">Все услуги</option>
 <?php foreach (sections() as $item): ?><option value="<?= (int)$item['id'] ?>" <?= $section == $item['id'] ? 'selected' : '' ?>><?= h($item['name']) ?></option><?php endforeach; ?></select></label>
 <label class="col-sm">День недели<select class="form-select" name="day"><option value="">Все дни</option>
 <?php foreach ([1=>'Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'] as $id=>$label): ?><option value="<?= $id ?>" <?= $day == $id ? 'selected' : '' ?>><?= $label ?></option><?php endforeach; ?></select></label>

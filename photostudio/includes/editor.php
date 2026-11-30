@@ -28,7 +28,7 @@ function save_content($role) {
         $time = DateTimeImmutable::createFromFormat('!Y-m-d\TH:i',post('starts'));
         if (!$time || $time->format('Y-m-d\TH:i') !== post('starts') || $time <= new DateTimeImmutable()) return 'Выберите будущее время.';
         $section = filter_var(post('section'), FILTER_VALIDATE_INT);
-        if (!in_array($section,array_column(sections(),'id'))) return 'Выберите секцию.';
+        if (!in_array($section,array_column(sections(),'id'))) return 'Выберите услугу.';
         db()->beginTransaction();
         try {
             if ($id) {
@@ -39,7 +39,7 @@ function save_content($role) {
                 $busy->execute([$old,$old]);
                 if (!$old || $busy->fetchColumn()) {
                     db()->rollBack();
-                    return 'Занятие отсутствует или уже имеет запись.';
+                    return 'Съёмка отсутствует или на неё уже записались.';
                 }
                 db()->prepare('UPDATE lessons SET service_id=?, starts_at=? WHERE id=?')->execute([$section,$time->format('Y-m-d H:i:s'),$id]);
             } else {
@@ -48,7 +48,7 @@ function save_content($role) {
             db()->commit();
         } catch (Throwable $error) {
             db()->rollBack();
-            if ($error instanceof PDOException && ($error->errorInfo[1] ?? 0) == 1062) return 'В это время уже есть занятие.';
+            if ($error instanceof PDOException && ($error->errorInfo[1] ?? 0) == 1062) return 'В это время уже есть съёмка.';
             throw $error;
         }
     } else {

@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $errors[] = 'Неверный email или пароль.';
 }
 $notice = flash();
-$title = 'Вход — Спортивный клуб «Темп»';
+$title = 'Вход — Фотостудия «Кадр»';
 include dirname(__DIR__) . '/includes/header.php';
 ?>
 <section class="wrap block">

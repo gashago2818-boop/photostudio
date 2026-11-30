@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
-$title = 'Регистрация — Спортивный клуб «Темп»';
+$title = 'Регистрация — Фотостудия «Кадр»';
 include dirname(__DIR__) . '/includes/header.php';
 ?>
 <section class="wrap block">

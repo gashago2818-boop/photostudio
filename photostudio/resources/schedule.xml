@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schedule>
-  <lesson id="1"><section>Йога</section><day>Понедельник</day><time>10:00:00</time><hall>Малый зал</hall></lesson>
-  <lesson id="2"><section>Бадминтон</section><day>Среда</day><time>12:30:00</time><hall>Игровой зал</hall></lesson>
+  <lesson id="1"><section>Портретная съёмка</section><day>Понедельник</day><time>10:00:00</time><hall>Зал «Свет»</hall></lesson>
+  <lesson id="2"><section>Фото на документы</section><day>Среда</day><time>12:30:00</time><hall>Зал «Свет»</hall></lesson>
 </schedule>

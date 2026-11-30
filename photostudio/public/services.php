@@ -1,13 +1,13 @@
 <?php
 require dirname(__DIR__) . '/includes/init.php';
 $services = sections();
-$title = 'Секции и цены — Спортивный клуб «Темп»';
+$title = 'Услуги и цены — Фотостудия «Кадр»';
 include dirname(__DIR__) . '/includes/header.php';
 ?>
 <section class="wrap block">
-  <h1>Секции и цены</h1>
+  <h1>Услуги и цены</h1>
   <div class="table-responsive"><table class="table tbl">
-    <thead><tr><th>Секция</th><th>Зал</th><th>Длительность</th><th>Цена</th></tr></thead>
+    <thead><tr><th>Услуга</th><th>Зал</th><th>Длительность</th><th>Цена</th></tr></thead>
     <tbody>
     <?php foreach ($services as $s): ?>
       <tr>

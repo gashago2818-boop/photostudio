@@ -17,30 +17,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             $query->execute([$user['id'], $comment, $selected ?: 0, date('Y-m-d H:i:s')]);
             if ($query->rowCount()) {
-                $_SESSION['flash'] = 'Заявка на занятие принята.';
+                $_SESSION['flash'] = 'Заявка на съёмку принята.';
                 header('Location: cabinet.php');
                 exit;
             }
-            $error = 'Выберите предстоящее занятие.';
+            $error = 'Выберите предстоящую съёмку.';
         } catch (PDOException $exception) {
             if (($exception->errorInfo[1] ?? 0) != 1062) throw $exception;
-            $error = 'Это время уже занято. Выберите другое занятие.';
+            $error = 'Это время уже занято. Выберите другую съёмку.';
         }
     }
 }
 $available = array_filter(lessons(), fn($lesson) => $lesson['free']);
 if ($selected && !in_array($selected, array_column($available, 'id')) && !$error) {
-    $error = 'Выбранное занятие уже недоступно.';
+    $error = 'Выбранная съёмка уже недоступна.';
 }
-$title = 'Запись на занятие — клуб «Темп»';
+$title = 'Запись на съёмку — фотостудия «Кадр»';
 include dirname(__DIR__).'/includes/header.php';
 ?>
-<section class="wrap block"><h1>Запись на занятие</h1>
+<section class="wrap block"><h1>Запись на съёмку</h1>
 <?php if ($error): ?><p role="alert"><?= h($error) ?></p><?php endif; ?>
-<?php if (!$available): ?><p>Свободных занятий пока нет.</p><?php else: ?>
+<?php if (!$available): ?><p>Свободных съёмок пока нет.</p><?php else: ?>
 <form method="post" class="form"><?= csrf_field() ?>
-<label for="lesson">Занятие по тюменскому времени</label>
-<select required id="lesson" name="lesson" class="form-select"><option value="">Выберите занятие</option>
+<label for="lesson">Съёмка по тюменскому времени</label>
+<select required id="lesson" name="lesson" class="form-select"><option value="">Выберите съёмку</option>
 <?php foreach ($available as $lesson): ?>
 <option value="<?= (int)$lesson['id'] ?>" <?= $selected == $lesson['id'] ? 'selected' : '' ?>><?= h($lesson['name'].' · '.substr($lesson['starts_at'],0,16).' · '.$lesson['hall'].' · '.money($lesson['price'])) ?></option>
 <?php endforeach; ?></select>
