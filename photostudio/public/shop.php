@@ -1,8 +1,8 @@
 <?php
-require __DIR__ . '/includes/init.php';
+require dirname(__DIR__) . '/includes/init.php';
 $title = 'Магазин фотопродукции — Фотостудия «Кадр»';
 $notice = flash();
-include __DIR__ . '/includes/header.php';
+include dirname(__DIR__) . '/includes/header.php';
 ?>
 <section class="wrap block">
   <h1>Магазин фотопродукции</h1>
@@ -14,7 +14,7 @@ include __DIR__ . '/includes/header.php';
         <h3><?= h($p['name']) ?></h3>
         <p class="muted"><?= h($p['desc']) ?></p>
         <p class="price"><?= money($p['price']) ?></p>
-        <form method="post" action="cart.php">
+        <form method="post" action="cart.php"><?= csrf_field() ?>
           <input type="hidden" name="action" value="add">
           <input type="hidden" name="id" value="<?= (int)$p['id'] ?>">
           <button class="btn small" type="submit">В корзину</button>
@@ -23,4 +23,4 @@ include __DIR__ . '/includes/header.php';
     <?php endforeach; ?>
   </div>
 </section>
-<?php include __DIR__ . '/includes/footer.php'; ?>
+<?php include dirname(__DIR__) . '/includes/footer.php'; ?>

@@ -1,8 +1,8 @@
 <?php
-require __DIR__ . '/includes/init.php';
+require dirname(__DIR__) . '/includes/init.php';
 $title = 'О студии — Фотостудия «Кадр»';
-$halls = array_unique(array_column($services, 'hall'));
-include __DIR__ . '/includes/header.php';
+$halls = array_unique(array_column(studio_services(), 'hall'));
+include dirname(__DIR__) . '/includes/header.php';
 ?>
 <section class="wrap block">
   <h1>О студии</h1>
@@ -23,8 +23,10 @@ include __DIR__ . '/includes/header.php';
         <?php foreach ($halls as $hall): ?><li><?= h($hall) ?></li><?php endforeach; ?>
       </ul>
       <h2>Контакты</h2>
-      <p>г. Тюмень, ул. Примерная, 1<br>Ежедневно 10:00–20:00<br>+7 (3452) 00-00-00</p>
+      <?php foreach (db()->query("SELECT title,body FROM materials WHERE kind='contacts' ORDER BY id DESC") as $contact): ?>
+        <h3><?= h($contact['title']) ?></h3><p><?= nl2br(h($contact['body'])) ?></p>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
-<?php include __DIR__ . '/includes/footer.php'; ?>
+<?php include dirname(__DIR__) . '/includes/footer.php'; ?>

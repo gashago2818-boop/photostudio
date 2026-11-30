@@ -1,9 +1,14 @@
 <?php
-require __DIR__ . '/includes/init.php';
+$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+if (!str_ends_with($path, '/') && basename($path) !== 'index.php') {
+    http_response_code(404);
+    exit('Страница не найдена.');
+}
+require dirname(__DIR__) . '/includes/init.php';
 $title = 'Фотостудия «Кадр» — студийная съёмка в Тюмени';
-// ближайшие свободные съёмки (первые 3)
-$upcoming = array_slice(array_filter($schedule, 'is_free'), 0, 3);
-include __DIR__ . '/includes/header.php';
+$services = studio_services();
+$upcoming = array_slice(array_filter(upcoming_shoots(), fn($lesson) => $lesson['free']), 0, 3);
+include dirname(__DIR__) . '/includes/header.php';
 ?>
 <section class="hero">
   <div class="wrap">
@@ -28,10 +33,12 @@ include __DIR__ . '/includes/header.php';
 <section class="wrap block">
   <h2>Ближайшие свободные съёмки</h2>
   <ul class="list">
-    <?php foreach ($upcoming as $r): $s = find_service($services, $r['service_id']); ?>
-      <li><span><?= h(format_date($r['date'])) ?>, <?= h($r['time']) ?></span> <b><?= h($s['name']) ?></b> <em><?= h($s['hall']) ?></em>
-        <a class="btn small" href="book.php">Записаться</a></li>
+    <?php if (!$upcoming): ?><li>Свободных съёмок пока нет.</li><?php endif; ?>
+    <?php foreach ($upcoming as $lesson): ?>
+      <li><?= h(format_date($lesson['starts_at'])) ?>, <?= h(substr($lesson['starts_at'],11,5)) ?>
+        <b><?= h($lesson['name']) ?></b> <?= h($lesson['hall']) ?>
+        <a class="btn small" href="book.php?lesson=<?= (int)$lesson['id'] ?>">Записаться</a></li>
     <?php endforeach; ?>
   </ul>
 </section>
-<?php include __DIR__ . '/includes/footer.php'; ?>
+<?php include dirname(__DIR__) . '/includes/footer.php'; ?>

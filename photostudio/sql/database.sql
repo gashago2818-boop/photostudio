@@ -1,11 +1,4 @@
--- База данных фотостудии «Кадр»
-CREATE DATABASE IF NOT EXISTS photostudio CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE photostudio;
-
-DROP TABLE IF EXISTS bookings;
-DROP TABLE IF EXISTS services;
-DROP TABLE IF EXISTS users;
-
+-- Run the mysql client from photostudio/sql in a new, empty database.
 -- Пользователи сайта
 CREATE TABLE users (
     id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -18,7 +11,7 @@ CREATE TABLE users (
     UNIQUE KEY uq_users_email (email)
 ) ENGINE=InnoDB;
 
--- Услуги фотостудии
+-- Услуги
 CREATE TABLE services (
     id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
     name        VARCHAR(100) NOT NULL,
@@ -51,3 +44,5 @@ INSERT INTO services (id, name, hall, duration, price, description) VALUES
 (3, 'Love Story',          'Зал «Уют»',  90,  5000, 'Парная съёмка для влюблённых, подготовка образов и идей.'),
 (4, 'Предметная съёмка',   'Зал «Лайт»', 120, 4500, 'Каталожные и имиджевые снимки товаров на светлом или цветном фоне.'),
 (5, 'Фото на документы',   'Зал «Свет»', 20,  600,  'Быстрая съёмка по требованиям паспорта, визы и пропуска.');
+
+SOURCE upgrade.sql;
