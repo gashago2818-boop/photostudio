@@ -459,3 +459,8 @@ footer {
     font-size: 30px;
   }
 }
+
+.auth, .bar { flex-wrap: wrap; }
+.auth form { display: inline; }
+.form input, .form textarea, .form select { max-width: 100%; }
+#results { margin-top: 1rem; }

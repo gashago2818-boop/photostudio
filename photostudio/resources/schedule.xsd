@@ -1,0 +1,9 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="text"><xs:restriction base="xs:token"><xs:minLength value="1"/></xs:restriction></xs:simpleType>
+  <xs:element name="schedule"><xs:complexType><xs:sequence>
+    <xs:element name="lesson" minOccurs="0" maxOccurs="unbounded"><xs:complexType><xs:sequence>
+      <xs:element name="section" type="text"/><xs:element name="day" type="text"/>
+      <xs:element name="time" type="xs:time"/><xs:element name="hall" type="text"/>
+    </xs:sequence><xs:attribute name="id" type="xs:positiveInteger" use="required"/></xs:complexType></xs:element>
+  </xs:sequence></xs:complexType><xs:key name="lessonId"><xs:selector xpath="lesson"/><xs:field xpath="@id"/></xs:key></xs:element>
+</xs:schema>
