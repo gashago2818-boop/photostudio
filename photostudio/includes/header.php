@@ -36,7 +36,7 @@ $description = $descriptions[basename($_SERVER['SCRIPT_NAME'])] ?? $title;
 <header class="top">
   <div class="wrap bar">
     <a class="logo" href="index.php"><span>◐</span> Кадр</a>
-    <nav class="nav flex-wrap">
+    <nav>
       <?php foreach (['index.php' => 'Главная', 'about.php' => 'О студии и контакты', 'services.php' => 'Услуги', 'schedule.php' => 'Расписание', 'shop.php' => 'Магазин', 'news.php' => 'Новости', 'xml.php' => 'XML'] as $url => $label): ?>
         <a href="<?= $url ?>" class="<?= $url === basename($_SERVER['SCRIPT_NAME']) ? 'on' : '' ?>"><?= $label ?></a>
       <?php endforeach; ?>

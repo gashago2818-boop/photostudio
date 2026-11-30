@@ -1,8 +1,8 @@
 <?php
-require dirname(__DIR__).'/includes/init.php';
+require dirname(__DIR__) . '/includes/init.php';
 require_login();
 if (!in_array($user['role'], ['admin','editor'], true)) reject(403,'Доступ ограничен.');
-require dirname(__DIR__).'/includes/editor.php';
+require dirname(__DIR__) . '/includes/editor.php';
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $error = save_content($user['role']);
@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 $title = 'Управление фотостудией «Кадр»';
-include dirname(__DIR__).'/includes/header.php';
+include dirname(__DIR__) . '/includes/header.php';
 function form_fields($action,$id) {
     echo csrf_field(), '<input type="hidden" name="action" value="',h($action),'"><input type="hidden" name="id" value="',(int)$id,'">';
 }
@@ -29,7 +29,7 @@ foreach ($materials as $item): ?>
 <label>Текст <textarea required name="body"><?= h($item['body']) ?></textarea></label><button class="btn"><?= $item['id']?'Сохранить':'Добавить материал' ?></button></form>
 <?php endforeach; ?>
 <h2>Услуги</h2>
-<?php $sections = sections(); foreach ($sections as $item): ?>
+<?php $sections = studio_services(); foreach ($sections as $item): ?>
 <form class="form" method="post"><?php form_fields('section',$item['id']); ?><label><?= h($item['name']) ?><textarea name="description" maxlength="255" required><?= h($item['description']) ?></textarea></label><button class="btn">Сохранить описание</button></form>
 <?php endforeach; ?>
 <h2>Расписание</h2>
@@ -43,4 +43,4 @@ $items[] = ['id'=>0,'starts_at'=>'','service_id'=>0]; foreach ($items as $item):
 <?php foreach (db()->query("SELECT id,email,role FROM users WHERE role<>'admin' ORDER BY email") as $account): ?>
 <form class="form" method="post"><?php form_fields('role',$account['id']); ?><label><?= h($account['email']) ?><select name="role"><option value="member">Участник</option><option value="editor" <?= $account['role']==='editor'?'selected':'' ?>>Редактор</option></select></label><button class="btn">Сохранить права</button></form>
 <?php endforeach; endif; ?></section>
-<?php include dirname(__DIR__).'/includes/footer.php'; ?>
+<?php include dirname(__DIR__) . '/includes/footer.php'; ?>

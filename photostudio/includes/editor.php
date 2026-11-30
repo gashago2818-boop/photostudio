@@ -28,7 +28,7 @@ function save_content($role) {
         $time = DateTimeImmutable::createFromFormat('!Y-m-d\TH:i',post('starts'));
         if (!$time || $time->format('Y-m-d\TH:i') !== post('starts') || $time <= new DateTimeImmutable()) return 'Выберите будущее время.';
         $section = filter_var(post('section'), FILTER_VALIDATE_INT);
-        if (!in_array($section,array_column(sections(),'id'))) return 'Выберите услугу.';
+        if (!in_array($section,array_column(studio_services(),'id'))) return 'Выберите услугу.';
         db()->beginTransaction();
         try {
             if ($id) {

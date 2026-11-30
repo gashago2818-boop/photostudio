@@ -1,12 +1,12 @@
 <?php
 require dirname(__DIR__) . '/includes/init.php';
-$services = sections();
+$services = studio_services();
 $title = 'Услуги и цены — Фотостудия «Кадр»';
 include dirname(__DIR__) . '/includes/header.php';
 ?>
 <section class="wrap block">
   <h1>Услуги и цены</h1>
-  <div class="table-responsive"><table class="table tbl">
+  <table class="table tbl">
     <thead><tr><th>Услуга</th><th>Зал</th><th>Длительность</th><th>Цена</th></tr></thead>
     <tbody>
     <?php foreach ($services as $s): ?>
@@ -18,6 +18,6 @@ include dirname(__DIR__) . '/includes/header.php';
       </tr>
     <?php endforeach; ?>
     </tbody>
-  </table></div>
+  </table>
 </section>
 <?php include dirname(__DIR__) . '/includes/footer.php'; ?>

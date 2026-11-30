@@ -6,8 +6,8 @@ if (!str_ends_with($path, '/') && basename($path) !== 'index.php') {
 }
 require dirname(__DIR__) . '/includes/init.php';
 $title = 'Фотостудия «Кадр» — студийная съёмка в Тюмени';
-$services = sections();
-$upcoming = array_slice(array_filter(lessons(), fn($lesson) => $lesson['free']), 0, 3);
+$services = studio_services();
+$upcoming = array_slice(array_filter(upcoming_shoots(), fn($lesson) => $lesson['free']), 0, 3);
 include dirname(__DIR__) . '/includes/header.php';
 ?>
 <section class="hero">
@@ -41,4 +41,4 @@ include dirname(__DIR__) . '/includes/header.php';
     <?php endforeach; ?>
   </ul>
 </section>
-<?php include dirname(__DIR__).'/includes/footer.php'; ?>
+<?php include dirname(__DIR__) . '/includes/footer.php'; ?>

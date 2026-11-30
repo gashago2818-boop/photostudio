@@ -1,7 +1,7 @@
 <?php
 require dirname(__DIR__) . '/includes/init.php';
 $title = 'О студии — Фотостудия «Кадр»';
-$halls = array_unique(array_column(sections(), 'hall'));
+$halls = array_unique(array_column(studio_services(), 'hall'));
 include dirname(__DIR__) . '/includes/header.php';
 ?>
 <section class="wrap block">

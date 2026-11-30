@@ -1,6 +1,6 @@
 <?php
 require dirname(__DIR__) . '/includes/init.php';
-require dirname(__DIR__).'/includes/registration.php';
+require dirname(__DIR__) . '/includes/registration.php';
 if ($user) { header('Location: cabinet.php'); exit; }
 $errors = array();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
